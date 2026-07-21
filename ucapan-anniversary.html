@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary, Sayang ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ff8fab, #fca5a5);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+  }
+
+  .hearts {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 45px 35px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(255, 105, 135, 0.4);
+    animation: pop 0.8s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .icon {
+    font-size: 60px;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  h1 {
+    font-size: 28px;
+    color: #d6336c;
+    margin: 15px 0 5px;
+  }
+
+  .subtitle {
+    color: #ff6b9d;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: #ff8fab;
+    margin: 15px auto;
+    border-radius: 3px;
+  }
+
+  p.message {
+    color: #6b4c57;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+    margin: 20px 0;
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-style: italic;
+    color: #d6336c;
+    font-weight: bold;
+    font-size: 17px;
+  }
+
+  .btn {
+    margin-top: 25px;
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ff6b9d, #d6336c);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(214, 51, 108, 0.4);
+    transition: transform 0.2s;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon">💖</div>
+  <h1>Happy Anniversary, Sayang</h1>
+  <div class="subtitle">Untuk cinta terindah dalam hidupku</div>
+  <div class="divider"></div>
+
+  <p class="message">
+    Selamat hari jadi kita, sayang. Terima kasih sudah selalu ada,
+    menemani setiap hari dengan tawa, cerita, dan cinta yang tulus.
+    Setiap momen bersamamu adalah kado terindah yang selalu aku syukuri.
+    <br><br>
+    Semoga hubungan kita terus tumbuh, semakin kuat, dan dipenuhi
+    kebahagiaan di setiap harinya. Aku bersyukur bisa melewati waktu
+    ini bersamamu. Aku sayang kamu, hari ini, besok, dan selamanya. 🌹
+  </p>
+
+  <div class="signature">— Dari aku, untuk kamu ❤️</div>
+
+  <button class="btn" id="surpriseBtn">Klik untuk Kejutan</button>
+  <div id="surpriseMsg" style="display:none; margin-top:18px; font-size:20px; font-weight:bold; color:#d6336c; animation: pop 0.5s ease;">
+    I love you! 💕
+  </div>
+</div>
+
+<script>
+  document.getElementById('surpriseBtn').addEventListener('click', function() {
+    const msg = document.getElementById('surpriseMsg');
+    msg.style.display = 'block';
+    this.style.display = 'none';
+  });
+
+  const emojis = ['❤️','💕','💖','🌹','💗'];
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'hearts';
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    heart.style.animationDelay = (Math.random() * 5) + 's';
+    heart.style.fontSize = (16 + Math.random() * 16) + 'px';
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
